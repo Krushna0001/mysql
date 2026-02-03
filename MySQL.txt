@@ -1,0 +1,70 @@
+//MySQL
+
+show databases;
+
+CREATE DATABASE company;
+
+use company;
+
+show tables;
+
+CREATE TABLE employeeDetail(emp_id INT PRIMARY KEY AUTO_INCREMENT,first_name VARCHAR(50) NOT NULL, last_name VARCHAR(50) NOT NULL, gender VARCHAR(10),DOB DATE, email VARCHAR(70) UNIQUE, phone VARCHAR(15) UNIQUE, address VARCHAR(150), department VARCHAR(50), designation VARCHAR(50), salary INT, hiredate DATE, manager_id INT, status VARCHAR(20));
+
+show tables;
+
+desc employeeDetail;
+
+drop table employeeDetail;
+
+INSERT INTO employeeDetails(first_name, last_name, gender, DOB, email, phone, address, department, designation, salary, hire_date, manager_id, status)
+VALUES('Krushna', 'raut', 'male', '2004-01-30','krushna@gmail.com','49574395743', 'pune','IT', 'developer',500000,'2026-01-01',101, 'Active'),
+('Sneha', 'patil','female','2003-04-18','sneha@gmail.com','4567823490','mumbai','HR','HR executive',400000,'2025-10-20',102,'Active');
+
+SELECT * FROM employeeDetail;
+
+select first_name, last_name, department, salary FROM employeeDetail;
+
+select * from employeeDetail WHERE department = 'IT';
+
+select * from employeeDetails WHERE salary > 400000;
+
+
+UPDATE employeeDetails SET salary = 450000 WHERE emp_id = 2;
+
+UPDATE employeeDetails SET status = 'inactive' WHERE emp_id = 1;
+
+DELETE from employeeDetails;
+
+DELETE FROM employeeDetails WHERE emp_id = 2;
+
+ALTER TABLE employeeDetail MODIFY department VARCHAR(50) NOT NULL;
+
+ALTER TABLE employeeDetail ADD UNIQUE (phone);
+
+
+select AVG (salary) from employeeDetail;
+
+select MAX (salary) from employeeDetails;
+
+SELECT * from employeeDetail ORDER BY salary DESC;
+
+
+SELECT * from employeeDetail WHERE first_name LIKE 'K%';
+
+DROP TABLE employeeDetail;
+
+DROP DATABASE company;
+
+SELECT * FROM employeeDetail WHERE department = 'IT' AND salary > 400000;
+
+SELECT * FROM employeeDetail WHERE salary BETWEEN 300000 AND 600000;
+
+
+
+
+
+
+
+
+
+
